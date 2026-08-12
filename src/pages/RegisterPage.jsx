@@ -21,9 +21,15 @@ export default function RegisterPage() {
     try {
       setLoading(true);
       const { full_name, email, phone, password } = form;
-      await register({ full_name, email, phone, password });
-      toast.success('Account created! Welcome to Mokshita 🎉');
-      navigate('/shop', { replace: true });
+      const result = await register({ full_name, email, phone, password });
+      if (result.token) {
+        toast.success('Account created! Welcome to Mokshita 🎉');
+        navigate('/shop', { replace: true });
+      } else {
+        const message = 'Account created! Verify your email before signing in.';
+        toast.success(message);
+        navigate('/login', { replace: true, state: { info: message } });
+      }
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -31,8 +37,8 @@ export default function RegisterPage() {
     }
   };
 
-  const Field = ({ id, name, label, type = 'text', placeholder, icon: Icon }) => (
-    <div className="form-group">
+  const renderField = ({ id, name, label, type = 'text', placeholder, icon: Icon }) => (
+    <div className="form-group" key={id}>
       <label className="form-label">{label}</label>
       <div style={{ position: 'relative' }}>
         <Icon size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
@@ -59,11 +65,11 @@ export default function RegisterPage() {
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-          <Field id="reg-name" name="full_name" label="Full Name" placeholder="Jane Doe" icon={User} />
-          <Field id="reg-email" name="email" label="Email Address" type="email" placeholder="you@example.com" icon={Mail} />
-          <Field id="reg-phone" name="phone" label="Phone (optional)" type="tel" placeholder="+91 98765 43210" icon={Phone} />
-          <Field id="reg-password" name="password" label="Password" type="password" placeholder="Min. 8 characters" icon={Lock} />
-          <Field id="reg-confirm" name="confirm" label="Confirm Password" type="password" placeholder="Re-enter password" icon={Lock} />
+          {renderField({ id: "reg-name", name: "full_name", label: "Full Name", placeholder: "Jane Doe", icon: User })}
+          {renderField({ id: "reg-email", name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", icon: Mail })}
+          {renderField({ id: "reg-phone", name: "phone", label: "Phone (optional)", type: "tel", placeholder: "+91 98765 43210", icon: Phone })}
+          {renderField({ id: "reg-password", name: "password", label: "Password", type: "password", placeholder: "Min. 8 characters", icon: Lock })}
+          {renderField({ id: "reg-confirm", name: "confirm", label: "Confirm Password", type: "password", placeholder: "Re-enter password", icon: Lock })}
 
           <button id="reg-submit" type="submit" className="btn btn-primary btn-lg" disabled={loading} style={{ marginTop: '0.5rem' }}>
             {loading

@@ -1,4 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import "tailwindcss";
+
 
 @layer base {
   :root {
@@ -639,3 +641,120 @@ tbody tr:last-child td {
     justify-content: center;
   }
 }
+
+/* ── Admin Ivory/Terracotta Theme ────────────────────── */
+.admin-theme {
+  --bg-primary: #FAF6F0; /* Warm ivory/cream background */
+  --bg-secondary: #F4EBE1; /* Slightly darker cream for sidebar/sections */
+  --bg-card: #FFFFFF; /* Clean white card */
+  --accent: #C05C36; /* Terracotta accent */
+  --accent-hover: #A04A2A; /* Dark terracotta */
+  --accent-light: #D9835F; /* Lighter terracotta */
+  --success: #1b5e20; /* Deep green */
+  --warning: #e65100; /* Deep orange */
+  --danger: #b71c1c; /* Brick red */
+  --text-primary: #2C2623; /* Deep espresso/brown */
+  --text-secondary: #706259; /* Warm grey/brown */
+  --border: #E8DED2; /* Subtle cream-brown border */
+  
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.admin-theme .sidebar {
+  background: linear-gradient(180deg, #F4EBE1 0%, #EADDCF 100%);
+  border-right: 1px solid var(--border);
+}
+
+.admin-theme .sidebar-logo h1 {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.admin-theme .nav-item {
+  color: var(--text-secondary);
+}
+
+.admin-theme .nav-item:hover {
+  background: rgba(192, 92, 54, 0.08);
+  color: var(--accent);
+}
+
+.admin-theme .nav-item.active {
+  background: rgba(192, 92, 54, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(192, 92, 54, 0.2);
+}
+
+.admin-theme .nav-item.active svg {
+  color: var(--accent);
+}
+
+.admin-theme .form-input {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.admin-theme .form-input:focus {
+  border-color: var(--accent);
+  background: rgba(192, 92, 54, 0.03);
+  box-shadow: 0 0 0 3px rgba(192, 92, 54, 0.1);
+}
+
+.admin-theme select.form-input option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.admin-theme table {
+  background: var(--bg-card);
+}
+
+.admin-theme thead {
+  background: rgba(192, 92, 54, 0.03);
+}
+
+.admin-theme tbody tr:hover {
+  background: rgba(192, 92, 54, 0.02);
+}
+
+.admin-theme td {
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-theme .card {
+  box-shadow: 0 2px 8px rgba(112, 98, 89, 0.05);
+}
+
+.admin-theme .card:hover {
+  border-color: rgba(192, 92, 54, 0.25);
+}
+
+.admin-theme .stat-card {
+  box-shadow: 0 2px 8px rgba(112, 98, 89, 0.05);
+}
+
+.admin-theme .stat-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 25px rgba(192, 92, 54, 0.1);
+}
+
+.admin-theme h1, 
+.admin-theme h2, 
+.admin-theme h3, 
+.admin-theme .page-title, 
+.admin-theme .sidebar-logo h1 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.admin-theme .badge-received  { background: rgba(230,81,0,0.1);  color: #e65100; }
+.admin-theme .badge-shipped   { background: rgba(2,119,189,0.1);   color: #0277bd; }
+.admin-theme .badge-delivered { background: rgba(27,94,32,0.1);   color: #1b5e20; }
+.admin-theme .badge-cancelled { background: rgba(183,28,28,0.1);    color: #b71c1c; }
+.admin-theme .badge-admin     { background: rgba(192, 92, 54, 0.1); color: var(--accent); }
+.admin-theme .badge-customer  { background: rgba(112, 98, 89, 0.1);  color: var(--text-secondary); }
+

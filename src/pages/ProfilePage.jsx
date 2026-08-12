@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
-import { User, Save, Phone, MapPin } from 'lucide-react';
+import { User, Save, MapPin } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../services/api';
 
@@ -10,7 +10,11 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) setForm({ full_name: user.full_name || '', phone: user.phone || '', address_line: user.address_line || '', city: user.city || '', state: user.state || '', pincode: user.pincode || '', country: user.country || '' });
+    if (user) {
+      Promise.resolve().then(() => {
+        setForm({ full_name: user.full_name || '', phone: user.phone || '', address_line: user.address_line || '', city: user.city || '', state: user.state || '', pincode: user.pincode || '', country: user.country || '' });
+      });
+    }
   }, [user]);
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -29,8 +33,8 @@ export default function ProfilePage() {
     }
   };
 
-  const F = ({ id, name, label, type = 'text', placeholder }) => (
-    <div className="form-group">
+  const renderF = ({ id, name, label, type = 'text', placeholder }) => (
+    <div className="form-group" key={id}>
       <label className="form-label" htmlFor={id}>{label}</label>
       <input id={id} name={name} type={type} className="form-input" placeholder={placeholder} value={form[name]} onChange={handleChange} />
     </div>
@@ -67,9 +71,9 @@ export default function ProfilePage() {
           </h2>
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div style={{ gridColumn: 'span 2' }}><F id="pf-name" name="full_name" label="Full Name" placeholder="Jane Doe" /></div>
-              <F id="pf-phone" name="phone" label="Phone" type="tel" placeholder="+91 98765 43210" />
-              <F id="pf-country" name="country" label="Country" placeholder="India" />
+              <div style={{ gridColumn: 'span 2' }}>{renderF({ id: "pf-name", name: "full_name", label: "Full Name", placeholder: "Jane Doe" })}</div>
+              {renderF({ id: "pf-phone", name: "phone", label: "Phone", type: "tel", placeholder: "+91 98765 43210" })}
+              {renderF({ id: "pf-country", name: "country", label: "Country", placeholder: "India" })}
             </div>
 
             <hr className="divider" />
@@ -77,10 +81,10 @@ export default function ProfilePage() {
               <MapPin size={14} /> Default Delivery Address
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div style={{ gridColumn: 'span 2' }}><F id="pf-addr" name="address_line" label="Address Line" placeholder="House/Flat, Street, Area" /></div>
-              <F id="pf-city" name="city" label="City" placeholder="Mumbai" />
-              <F id="pf-state" name="state" label="State" placeholder="Maharashtra" />
-              <F id="pf-pin" name="pincode" label="Pincode" placeholder="400001" />
+              <div style={{ gridColumn: 'span 2' }}>{renderF({ id: "pf-addr", name: "address_line", label: "Address Line", placeholder: "House/Flat, Street, Area" })}</div>
+              {renderF({ id: "pf-city", name: "city", label: "City", placeholder: "Mumbai" })}
+              {renderF({ id: "pf-state", name: "state", label: "State", placeholder: "Maharashtra" })}
+              {renderF({ id: "pf-pin", name: "pincode", label: "Pincode", placeholder: "400001" })}
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>

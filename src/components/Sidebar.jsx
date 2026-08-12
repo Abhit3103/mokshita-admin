@@ -1,18 +1,25 @@
 import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Package, ShoppingCart, ClipboardList,
-  LogOut, Menu, X, User, Shield
+  LogOut, Menu, X, User, Shield, Users, CreditCard, Warehouse, BarChart2, Settings, MessageSquare
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
 const adminNav = [
-  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/orders', label: 'Orders', icon: ClipboardList },
+  { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin/customers', label: 'Customers', icon: Users },
+  { to: '/admin/payments', label: 'Payments', icon: CreditCard },
+  { to: '/admin/inventory', label: 'Inventory', icon: Warehouse },
+  { to: '/admin/analytics', label: 'Analytics', icon: BarChart2 },
+  { to: '/admin/queries', label: 'Queries / Leads', icon: MessageSquare },
+  { to: '/admin/settings', label: 'Settings', icon: Settings },
   { to: '/admin/cms', label: 'CMS Layout', icon: LayoutDashboard },
 ];
+
 
 const userNav = [
   { to: '/shop', label: 'Shop', icon: Package, end: true },
@@ -24,7 +31,6 @@ const userNav = [
 export default function Sidebar() {
   const { user, logout } = useAuth();
   const { totalQty } = useCart();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const isAdmin = user?.role === 'admin';
@@ -32,7 +38,7 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    window.location.href = '/login.html';
   };
 
   const SidebarContent = () => (

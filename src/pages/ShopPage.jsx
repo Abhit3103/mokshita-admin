@@ -35,7 +35,11 @@ export default function ShopPage() {
     }
   }, [page, sortBy, category]);
 
-  useEffect(() => { fetchProducts(); }, [fetchProducts]);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchProducts();
+    });
+  }, [fetchProducts]);
 
   const filtered = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase()) ||

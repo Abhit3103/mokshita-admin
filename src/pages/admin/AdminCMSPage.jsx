@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import toast from 'react-hot-toast';
 import { cmsAPI } from '../../services/api';
 import { GripVertical, ArrowUp, ArrowDown, Save } from 'lucide-react';
@@ -31,11 +31,7 @@ export default function AdminCMSPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    fetchCMS();
-  }, []);
-
-  const fetchCMS = async () => {
+  const fetchCMS = useCallback(async () => {
     try {
       setLoading(true);
       const res = await cmsAPI.getHomepage();
@@ -49,7 +45,13 @@ export default function AdminCMSPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchCMS();
+    });
+  }, [fetchCMS]);
 
   const moveItem = (index, direction) => {
     const newLayout = [...layout];

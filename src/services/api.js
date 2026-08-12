@@ -2,6 +2,7 @@ import axios from 'axios';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
+
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
@@ -9,7 +10,7 @@ const api = axios.create({
 
 // Attach JWT on every request
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('mok_token');
+  const token = localStorage.getItem('mok_token') || localStorage.getItem('mokshita_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -80,6 +81,12 @@ export const adminAPI = {
   createSubcategory: (data) => api.post('/api/admin/subcategories', data),
   updateSubcategory: (id, data) => api.put(`/api/admin/subcategories/${id}`, data),
   deleteSubcategory: (id) => api.delete(`/api/admin/subcategories/${id}`),
+
+  // Customer Inquiries (Leads)
+  getLeads: () => api.get('/api/leads'),
+
+  // Razorpay secure confirmation check
+  verifyRazorpayPayment: (paymentId) => api.get(`/api/payments/verify-razorpay/${paymentId}`),
 };
 
 // ── CMS ───────────────────────────────────────────────────────

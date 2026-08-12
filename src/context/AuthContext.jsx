@@ -9,13 +9,19 @@ export function AuthProvider({ children }) {
 
   // Verify stored token on mount
   useEffect(() => {
-    const token = localStorage.getItem('mok_token');
-    if (!token) { setLoading(false); return; }
+    const token = localStorage.getItem('mok_token') || localStorage.getItem('mokshita_token');
+    if (!token) {
+      Promise.resolve().then(() => {
+        setLoading(false);
+      });
+      return;
+    }
 
     authAPI.me()
       .then(({ data }) => setUser(data.user))
       .catch(() => {
         localStorage.removeItem('mok_token');
+        localStorage.removeItem('mokshita_token');
         localStorage.removeItem('mok_user');
       })
       .finally(() => setLoading(false));
@@ -34,21 +40,24 @@ export function AuthProvider({ children }) {
         await cartAPI.sync(guestCart);
         localStorage.removeItem('mok_guest_cart');
       }
-    } catch (_) { /* non-fatal */ }
+    } catch { /* non-fatal */ }
 
     return data.user;
   }, []);
 
   const register = useCallback(async (payload) => {
     const { data } = await authAPI.register(payload);
-    localStorage.setItem('mok_token', data.token);
-    localStorage.setItem('mok_user', JSON.stringify(data.user));
-    setUser(data.user);
-    return data.user;
+    if (data.token) {
+      localStorage.setItem('mok_token', data.token);
+      localStorage.setItem('mok_user', JSON.stringify(data.user));
+      setUser(data.user);
+    }
+    return data;
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem('mok_token');
+    localStorage.removeItem('mokshita_token');
     localStorage.removeItem('mok_user');
     setUser(null);
   }, []);

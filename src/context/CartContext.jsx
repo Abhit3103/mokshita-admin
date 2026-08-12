@@ -19,14 +19,18 @@ export function CartProvider({ children }) {
       setItems(data.items || []);
       setTotalQty(data.totalQty || 0);
       setSubtotal(data.subtotal || '0.00');
-    } catch (_) {
+    } catch {
       /* silently fail – cart badge will just be 0 */
     } finally {
       setLoading(false);
     }
   }, [user]);
 
-  useEffect(() => { fetchCart(); }, [fetchCart]);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchCart();
+    });
+  }, [fetchCart]);
 
   const addItem = useCallback(async (product_id, quantity = 1) => {
     const { data } = await cartAPI.add({ product_id, quantity });
